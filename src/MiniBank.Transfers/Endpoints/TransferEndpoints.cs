@@ -11,6 +11,15 @@ public static class TransferEndpoints
     {
         var group = app.MapGroup("/api/transfers");
 
+        group.MapGet("/limits/{accountId}", async (string accountId, TransferService service, CancellationToken ct) =>
+        {
+            var result = await service.GetDailyLimitAsync(accountId, ct);
+
+            return result is not null
+                ? Results.Ok(result)
+                : Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Compte introuvable");
+        });
+
         group.MapPost("/", async (CreateTransferRequest request, TransferService service, CancellationToken ct) =>
         {
             var result = await service.CreateAsync(request, ct);

@@ -41,8 +41,7 @@ public sealed class TransferService(
         }
 
         var now = clock.GetUtcNow();
-        var startOfDay = new DateTimeOffset(now.UtcDateTime.Date, TimeSpan.Zero);
-        var sentToday = store.SumSentSince(source.Id, startOfDay);
+        var sentToday = store.SumSentSince(source.Id, GetUtcDayStart(now));
 
         if (sentToday + request.Amount > DailyLimit)
         {
@@ -129,6 +128,21 @@ public sealed class TransferService(
 
         return new TransferHistoryPage(accountId, page, pageSize, rows.Count > pageSize, items);
     }
+
+    public async Task<DailyLimitSummary?> GetDailyLimitAsync(string accountId, CancellationToken cancellationToken)
+    {
+        var account = await accounts.GetAsync(accountId, cancellationToken);
+        if (account is null)
+        {
+            return null;
+        }
+
+        var sentToday = store.SumSentSince(account.Id, GetUtcDayStart(clock.GetUtcNow()));
+        return new DailyLimitSummary(DailyLimit, sentToday, DailyLimit - sentToday);
+    }
+
+    private static DateTimeOffset GetUtcDayStart(DateTimeOffset utcNow) =>
+        new(utcNow.UtcDateTime.Date, TimeSpan.Zero);
 
     private TransferResult Reject(TransferError error)
     {
