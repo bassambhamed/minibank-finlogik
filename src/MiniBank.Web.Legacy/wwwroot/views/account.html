@@ -18,7 +18,7 @@
         <tr ng-repeat="line in statement.lines">
           <td>{{line.bookedAt | date:'dd/MM/yyyy HH:mm'}}</td>
           <td>{{line.label}}</td>
-          <td class="text-right" ng-class="line.amount < 0 ? 'amount-negative' : 'amount-positive'">{{line.amount | number:2}}</td>
+          <td class="text-right" ng-class="line.amount < 0 ? 'amount-negative' : 'amount-positive'">{{line.amount | number:2}} {{statement.currency}}</td>
         </tr>
       </tbody>
     </table>

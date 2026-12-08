@@ -11,7 +11,7 @@ public sealed record AccountDto(string Id, string CustomerId, string Iban, strin
 
 public sealed record StatementLineDto(DateTimeOffset BookedAt, string Label, decimal Amount, string Reference);
 
-public sealed record StatementDto(string AccountId, decimal Balance, IReadOnlyList<StatementLineDto> Lines);
+public sealed record StatementDto(string AccountId, decimal Balance, IReadOnlyList<StatementLineDto> Lines, string Currency);
 
 public sealed record AccountOperationRequest(decimal Amount, string Label, string Reference);
 
@@ -42,7 +42,7 @@ public static class AccountEndpoints
                 .Select(m => new StatementLineDto(m.BookedAt, m.Label, m.Amount, m.Reference))
                 .ToList();
 
-            return Results.Ok(new StatementDto(account.Id, account.Balance, lines));
+            return Results.Ok(new StatementDto(account.Id, account.Balance, lines, account.Currency));
         });
 
         // Opérations internes, appelées par le service Transfers (non exposées par la gateway).
