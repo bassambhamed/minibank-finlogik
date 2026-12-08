@@ -25,8 +25,8 @@ public static class TransferFeeCalculator
             return SameCurrencyFee;
         }
 
-        var fee = Math.Round((double)amount * (double)CrossCurrencyRate, 2);
+        var fee = Math.Round(amount * CrossCurrencyRate, 2, MidpointRounding.AwayFromZero);
 
-        return Math.Max((decimal)fee, CrossCurrencyMinimumFee);
+        return Math.Max(fee, CrossCurrencyMinimumFee);
     }
 }
