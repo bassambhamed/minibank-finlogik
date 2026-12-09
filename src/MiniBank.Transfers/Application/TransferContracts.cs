@@ -35,6 +35,8 @@ public sealed record TransferDto(
 
 public sealed record TransferHistoryPage(string AccountId, int Page, int PageSize, bool HasMore, IReadOnlyList<TransferDto> Items);
 
+public sealed record DailyLimitSummary(decimal DailyLimit, decimal SentToday, decimal Remaining);
+
 public enum TransferError
 {
     InvalidAmount,
