@@ -11,7 +11,3 @@ obj/
 
 # OS
 .DS_Store
-
-# Tests et couverture
-TestResults/
-coverage-report/
