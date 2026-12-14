@@ -1,0 +1,5 @@
+{
+    "appHost": {
+        "path": "src/MiniBank.AppHost/MiniBank.AppHost.csproj"
+    }
+}
